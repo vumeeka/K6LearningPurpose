@@ -2,10 +2,16 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 
 export const options = {
-    vus: 10,
-    duration: '3s',
-    iterations: 10}
-    
+    stages: [
+        { duration: '10s', target: 10 },
+        { duration: '7s', target: 10 },
+        { duration: '5s', target: 0 },
+    ],
+    thresholds: {
+        
+        http_req_duration: ['p(95)<1000']
+    }
+}
 
 export default function () {
     const response = http.get('https://www.saucedemo.com/');
